@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قانون العمل — بنك الأسئلة | قانون 14 لسنة 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  /* ===== ألوان ملفات الـ PDF =====
+     الأخضر المائل للتركوازي #0d4f4a من النسخة المحلولة،
+     الكحلي #14324f والذهبي #c9a227 من ملف الامتحانات،
+     الذهبي الغامق #8a6d1f والكريمي #f8f6ee من النسخة غير المحلولة */
+  :root{
+    --teal:#0d4f4a; --teal-dark:#093936; --teal-soft:#eef6f5; --teal-border:#bcd8d4;
+    --navy:#14324f; --gold:#c9a227; --gold-dark:#8a6d1f; --gold-soft:#fdf3e0; --gold-border:#ecd9ac;
+    --bg:#f7f4ea; --paper:#fffdf6; --cream:#f8f6ee;
+    --ink:#1c2733; --muted:#5b6b7d; --border:#ddd5bd;
+    --success:#1e6b30; --success-bg:#d9f0dc; --success-border:#4c9a5f;
+    --danger:#b3261e; --danger-bg:#fdecea; --danger-border:#e0a49f;
+    --shadow:0 4px 14px rgba(20,50,79,.08);
+    --radius:16px;
+  }
+  [data-theme="dark"]{
+    --bg:#0f1d1b; --paper:#182927; --cream:#1d2f2c;
+    --ink:#eef6f5; --muted:#a7b8b4; --border:#2c4a47;
+    --teal-soft:#1e3a37; --teal-border:#2c4a47;
+    --gold-soft:#2e2a16; --gold-border:#5c5224;
+    --success-bg:#173b22; --danger-bg:#3d1713;
+    --shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; padding:0 0 90px; background:var(--bg); color:var(--ink);
+    font-family:'Noto Naskh Arabic','Segoe UI',system-ui,sans-serif;
+    font-size:17px; line-height:1.9; overflow-x:hidden;
+  }
+  h1,h2,h3,.kufi{font-family:'Noto Kufi Arabic','Noto Naskh Arabic',sans-serif}
+  .container{max-width:920px; margin:0 auto; padding:0 16px}
+  .hidden{display:none !important}
+  button{font-family:inherit; cursor:pointer}
+  input,select{font-family:inherit}
+
+  @keyframes fadeIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)}}
+  @keyframes popIn{from{opacity:0; transform:scale(.96) translateY(10px)} to{opacity:1; transform:scale(1) translateY(0)}}
+  @keyframes slideDown{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:translateY(0)}}
+  .fade-in{animation:fadeIn .5s ease forwards}
+
+  /* ===== الشريط العلوي ===== */
+  .topbar{
+    position:sticky; top:0; z-index:90; background:var(--paper);
+    border-bottom:3px solid var(--teal);
+    box-shadow:0 2px 10px rgba(20,50,79,.07);
+  }
+  .topbar-inner{max-width:920px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    flex:0 0 auto; width:42px; height:42px; border-radius:12px;
+    background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Noto Kufi Arabic',sans-serif; font-weight:800; font-size:20px;
+    border-bottom:3px solid var(--gold);
+  }
+  .brand b{font-family:'Noto Kufi Arabic',sans-serif; font-size:17px; display:block; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand small{color:var(--muted); font-size:12.5px; display:block; line-height:1.4}
+  .topbar .spacer{flex:1}
+  .icon-btn{
+    background:var(--cream); border:1.5px solid var(--border); color:var(--ink);
+    width:42px; height:42px; border-radius:12px; font-size:19px; line-height:1;
+    display:flex; align-items:center; justify-content:center; transition:.2s;
+  }
+  .icon-btn:hover{border-color:var(--gold); transform:translateY(-1px)}
+
+  /* ===== الغلاف ===== */
+  .hero{
+    margin:18px 0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    background:var(--teal); color:#fff; position:relative;
+  }
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:linear-gradient(90deg,var(--gold),#e8cf6a,var(--gold))}
+  .hero-inner{padding:26px 24px 30px; text-align:center}
+  .hero .eyebrow{
+    display:inline-block; font-size:13px; font-weight:700; letter-spacing:.5px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    padding:4px 14px; border-radius:999px; margin-bottom:10px;
+  }
+  .hero h1{margin:0 0 6px; font-size:27px; line-height:1.6; font-weight:800}
+  .hero p{margin:0; color:#cfe4e1; font-size:15.5px}
+  .hero p b{color:#fff}
+  .stat-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+  .stat{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28);
+    border-radius:12px; padding:8px 16px; min-width:104px;
+  }
+  .stat b{display:block; font-size:23px; line-height:1.3; font-family:'Noto Kufi Arabic',sans-serif}
+  .stat span{font-size:12.5px; color:#cfe4e1}
+
+  /* ===== البطاقات ===== */
+  .card{
+    background:var(--paper); border:1.5px solid var(--border); border-radius:var(--radius);
+    padding:22px; margin-bottom:18px; box-shadow:var(--shadow);
+    border-right:6px solid var(--border);
+  }
+  .card h2{margin:0 0 4px; font-size:20px; color:var(--teal)}
+  .card h2 .gold{color:var(--gold-dark)}
+  .card .sub{color:var(--muted); font-size:14.5px; margin:0 0 14px}
+  .section-label{
+    display:inline-block; font-size:12.5px; font-weight:700; color:var(--gold-dark);
+    background:var(--gold-soft); border:1px solid var(--gold-border);
+    padding:2px 12px; border-radius:999px; margin-bottom:8px;
+  }
+
+  /* ===== أوضاع الحل ===== */
+  .modes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
+  @media (max-width:640px){.modes{grid-template-columns:1fr}}
+  .mode{
+    position:relative; display:block; cursor:pointer; border-radius:14px;
+    border:2px solid var(--border); background:var(--cream); padding:16px 16px 14px;
+    transition:.2s;
+  }
+  .mode:hover{border-color:var(--teal); transform:translateY(-2px)}
+  .mode input{position:absolute; opacity:0; pointer-events:none}
+  .mode.selected{border-color:var(--teal); background:var(--teal-soft); box-shadow:0 0 0 3px rgba(13,79,74,.15)}
+  .mode.selected::after{
+    content:"✓"; position:absolute; top:10px; left:12px; width:26px; height:26px; border-radius:50%;
+    background:var(--teal); color:#fff; font-size:15px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mode h3{margin:0 0 4px; font-size:16.5px; color:var(--navy); padding-left:30px}
+  [data-theme="dark"] .mode h3{color:var(--ink)}
+  .mode p{margin:0; font-size:13.5px; line-height:1.8; color:var(--muted)}
+  .mode .count{
+    display:inline-block; margin-top:8px; font-size:13px; font-weight:700; color:var(--teal);
+    background:#fff; border:1px solid var(--teal-border); padding:2px 12px; border-radius:999px;
+  }
+  [data-theme="dark"] .mode .count{background:var(--paper)}
+  .mode .case-tag{
+    display:inline-block; margin-top:8px; margin-inline-start:6px; font-size:12.5px; font-weight:700;
+    color:var(--gold-dark); background:var(--gold-soft); border:1px solid var(--gold-border);
+    padding:2px 10px; border-radius:999px;
+  }
+
+  /* ===== التبديل (Toggle) ===== */
+  .toggle-row{
+    display:flex; align-items:center; gap:14px; margin-top:16px; padding:14px 16px;
+    background:var(--cream); border:1.5px solid var(--border); border-radius:14px;
+  }
+  .toggle-row .txt{flex:1}
+  .toggle-row .txt b{display:block; font-size:15.5px; color:var(--navy)}
+  [data-theme="dark"] .toggle-row .txt b{color:var(--ink)}
+  .toggle-row .txt small{color:var(--muted); font-size:13px; line-height:1.7; display:block}
+  .switch{position:relative; flex:0 0 auto; width:58px; height:32px; display:inline-block}
+  .switch input{position:absolute; opacity:0; width:0; height:0}
+  .slider{
+    position:absolute; inset:0; border-radius:999px; background:#c9c2ab; transition:.25s;
+    border:1.5px solid #b3a983; cursor:pointer;
+  }
+  .slider::before{
+    content:""; position:absolute; width:24px; height:24px; border-radius:50%;
+    background:#fff; top:2.5px; inset-inline-start:3px; transition:.25s;
+    box-shadow:0 2px 5px rgba(0,0,0,.25);
+  }
+  .switch input:checked + .slider{background:var(--teal); border-color:var(--teal-dark)}
+  .switch input:checked + .slider::before{transform:translateX(-26px); background:var(--gold)}
+  [dir="ltr"] .switch input:checked + .slider::before{transform:translateX(26px)}
+  .switch input:focus-visible + .slider{outline:3px solid rgba(201,162,39,.5); outline-offset:2px}
+  .toggle-state{font-size:12.5px; font-weight:700; color:var(--muted); min-width:52px; text-align:center}
+  .toggle-state.on{color:var(--teal)}
+
+  /* ===== عدد مخصص ===== */
+  .custom-count{margin-top:16px; padding:16px; background:var(--cream); border:1.5px solid var(--border); border-radius:14px}
+  .custom-count b{display:block; margin-bottom:10px; color:var(--navy); font-size:15.5px}
+  [data-theme="dark"] .custom-count b{color:var(--ink)}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .chip{
+    border:2px solid var(--border); background:var(--paper); color:var(--ink);
+    border-radius:999px; padding:7px 18px; font-size:14.5px; font-weight:700; transition:.2s;
+  }
+  .chip:hover{border-color:var(--teal)}
+  .chip.selected{background:var(--teal); border-color:var(--teal); color:#fff}
+  .chip-input{
+    width:110px; padding:8px 12px; border-radius:999px; border:2px solid var(--border);
+    background:var(--paper); color:var(--ink); font-size:15px; font-weight:700; text-align:center;
+  }
+  .chip-input:focus{outline:none; border-color:var(--teal)}
+  .custom-count small{display:block; margin-top:8px; color:var(--muted); font-size:13px}
+
+  /* ===== الأزرار ===== */
+  .btn-primary{
+    width:100%; background:var(--teal); color:#fff; border:none; border-bottom:3px solid var(--gold);
+    padding:14px; border-radius:12px; font-size:17px; font-weight:700; margin-top:16px; transition:.2s;
+  }
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-primary:disabled{opacity:.55; cursor:not-allowed}
+  .btn-outline{
+    width:100%; background:transparent; border:2px solid var(--teal); color:var(--teal);
+    padding:11px; border-radius:12px; font-weight:700; margin-top:10px; transition:.2s; font-size:15.5px;
+  }
+  .btn-outline:hover{background:var(--teal-soft)}
+  .btn-ghost{
+    background:transparent; border:2px solid var(--border); color:var(--muted);
+    padding:8px 16px; border-radius:10px; font-weight:700; font-size:14px;
+  }
+  .btn-ghost:hover{border-color:var(--danger); color:var(--danger)}
+  .btn-danger{background:var(--danger); color:#fff; border:none; padding:11px 20px; border-radius:10px; font-weight:700}
+  .btn-soft{background:var(--cream); border:1.5px solid var(--border); color:var(--ink); padding:11px 20px; border-radius:10px; font-weight:700}
+
+  /* ===== شريط الامتحان ===== */
+  .quiz-bar{
+    position:sticky; top:64px; z-index:80; background:var(--paper);
+    border:1.5px solid var(--border); border-right:6px solid var(--teal);
+    border-radius:14px; padding:12px 16px; margin-bottom:16px; box-shadow:var(--shadow);
+  }
+  .quiz-bar-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .quiz-mode{font-family:'Noto Kufi Arabic',sans-serif; font-weight:700; font-size:15px; color:var(--navy)}
+  [data-theme="dark"] .quiz-mode{color:var(--ink)}
+  .timer{
+    font-family:ui-monospace,monospace; font-weight:700; font-size:17px; color:var(--teal);
+    background:var(--teal-soft); border:1px solid var(--teal-border); padding:3px 14px; border-radius:999px;
+  }
+  .timer.low{color:var(--danger); background:var(--danger-bg); border-color:var(--danger-border); animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.55}}
+  .quiz-bar .spacer{flex:1}
+  .btn-submit{background:var(--success); color:#fff; border:none; padding:9px 22px; border-radius:10px; font-weight:700; font-size:15px}
+  .btn-submit:hover{filter:brightness(1.08)}
+  .progress-wrap{margin-top:10px; display:flex; align-items:center; gap:10px}
+  .progress-track{flex:1; height:10px; background:var(--cream); border:1px solid var(--border); border-radius:999px; overflow:hidden}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--success)); border-radius:999px; transition:width .35s ease}
+  .progress-text{font-size:13px; font-weight:700; color:var(--muted); white-space:nowrap}
+
+  /* ===== بطاقة السؤال ===== */
+  .q-card{border-right:6px solid var(--border); transition:border-color .25s, background .25s}
+  .q-card.is-answered{border-color:var(--teal); border-right-color:var(--teal); background:var(--teal-soft)}
+  .q-card.correct{border-color:var(--success); border-right-color:var(--success); background:var(--success-bg)}
+  .q-card.wrong{border-color:var(--danger); border-right-color:var(--danger); background:var(--danger-bg)}
+  .q-head{display:flex; align-items:flex-start; gap:10px; margin-bottom:10px}
+  .q-num{
+    flex:0 0 auto; min-width:46px; height:46px; padding:0 8px; border-radius:12px;
+    background:var(--navy); color:#fff; font-family:'Noto Kufi Arabic',sans-serif; font-weight:800;
+    display:flex; align-items:center; justify-content:center; font-size:16px;
+    border-bottom:3px solid var(--gold);
+  }
+  .q-card.is-answered .q-num{background:var(--teal)}
+  .q-card.correct .q-num{background:var(--success)}
+  .q-card.wrong .q-num{background:var(--danger)}
+  .q-title{flex:1; font-size:17.5px; font-weight:600; line-height:1.9; margin:0; padding-top:4px}
+  .q-badges{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 4px; padding-inline-start:56px}
+  .badge{font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; border:1px solid var(--border); background:var(--cream); color:var(--muted)}
+  .badge.exam{color:var(--teal); border-color:var(--teal-border); background:var(--teal-soft)}
+  .badge.expected{color:var(--gold-dark); border-color:var(--gold-border); background:var(--gold-soft)}
+  .badge.five{color:#fff; background:var(--gold-dark); border-color:var(--gold-dark)}
+
+  .choice{
+    display:flex; align-items:center; gap:12px; padding:12px 14px; margin-top:9px;
+    border:1.5px solid var(--border); border-radius:12px; cursor:pointer; background:var(--paper);
+    transition:.18s; line-height:1.8;
+  }
+  .choice:hover{border-color:var(--teal); background:var(--teal-soft)}
+  .choice input{position:absolute; opacity:0; pointer-events:none}
+  .choice .letter{
+    flex:0 0 auto; width:36px; height:36px; border-radius:50%; border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px;
+    background:var(--cream); color:var(--muted); font-family:'Noto Kufi Arabic',sans-serif;
+  }
+  .choice .letter .lat{font-size:11px; color:var(--muted); font-weight:700}
+  .choice.selected{border-color:var(--teal); background:var(--teal-soft)}
+  .choice.selected .letter{background:var(--teal); border-color:var(--teal); color:#fff}
+  .choice.selected .letter .lat{color:#d7ecea}
+  .choice.correct-answer{border-color:var(--success); background:var(--success-bg)}
+  .choice.correct-answer .letter{background:var(--success); border-color:var(--success); color:#fff}
+  .choice.correct-answer .letter .lat{color:#cdeeda}
+  .choice.wrong-answer{border-color:var(--danger); background:var(--danger-bg)}
+  .choice.wrong-answer .letter{background:var(--danger); border-color:var(--danger); color:#fff}
+  .choice.wrong-answer .letter .lat{color:#f6d2cf}
+  .choice .mark{margin-inline-start:auto; font-weight:800; font-size:16px; flex:0 0 auto}
+  .choice.correct-answer .mark{color:var(--success)}
+  .choice.wrong-answer .mark{color:var(--danger)}
+
+  /* ===== بطاقة القضية ===== */
+  .case-card{
+    border:2px solid var(--gold); border-right:8px solid var(--gold);
+    background:var(--cream); border-radius:var(--radius); padding:20px 22px;
+    margin-bottom:18px; box-shadow:var(--shadow);
+  }
+  .case-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .case-head .case-ico{
+    width:44px; height:44px; border-radius:12px; background:var(--gold); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:22px; flex:0 0 auto;
+  }
+  .case-head h3{margin:0; font-size:18px; color:var(--gold-dark); flex:1}
+  .case-head .case-exam{font-size:12.5px; font-weight:700; color:var(--muted)}
+  .case-note{margin:6px 0 0; font-size:13.5px; color:var(--muted)}
+  .case-text{margin:14px 0 0; font-size:16.5px; line-height:2.1; text-align:justify}
+  .case-text.collapsed{
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .case-toggle{
+    margin-top:12px; background:none; border:none; color:var(--teal); font-weight:700;
+    font-size:14px; padding:4px 0; text-decoration:underline; text-underline-offset:4px;
+  }
+
+  /* ===== النتيجة ===== */
+  .result-hero{text-align:center; border-right-width:1.5px; padding:30px 22px}
+  .score-ring{
+    width:150px; height:150px; border-radius:50%; margin:0 auto 12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:8px solid var(--teal); background:var(--teal-soft);
+  }
+  .score-ring b{font-size:34px; line-height:1.1; font-family:'Noto Kufi Arabic',sans-serif; color:var(--teal)}
+  .score-ring span{font-size:13px; color:var(--muted); font-weight:700}
+  .result-msg{font-size:18px; font-weight:700; margin:6px 0 0}
+  .result-sub{color:var(--muted); font-size:14.5px; margin:4px 0 0}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:20px}
+  @media (max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat-box{border:1.5px solid var(--border); border-radius:12px; padding:12px 6px; background:var(--cream)}
+  .stat-box b{display:block; font-size:22px; font-family:'Noto Kufi Arabic',sans-serif}
+  .stat-box span{font-size:12.5px; color:var(--muted); font-weight:700}
+  .stat-box.ok b{color:var(--success)} .stat-box.bad b{color:var(--danger)} .stat-box.na b{color:var(--gold-dark)}
+  .filters{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:18px 0 4px}
+  .filter-btn{
+    border:2px solid var(--border); background:var(--paper); color:var(--ink);
+    padding:8px 18px; border-radius:999px; font-weight:700; font-size:14px; transition:.2s;
+  }
+  .filter-btn:hover{border-color:var(--teal)}
+  .filter-btn.active{background:var(--navy); border-color:var(--navy); color:#fff}
+  .filter-btn.active.ok{background:var(--success); border-color:var(--success)}
+  .filter-btn.active.bad{background:var(--danger); border-color:var(--danger)}
+  .review-note{font-size:14px; color:var(--muted); margin:0 0 12px}
+  .review-note b{color:var(--ink)}
+  .answer-line{margin:6px 0 0; font-size:15px; padding-inline-start:56px}
+  .answer-line b{font-size:14px}
+  .answer-line .ok{color:var(--success); font-weight:700}
+  .answer-line .bad{color:var(--danger); font-weight:700}
+
+  /* ===== السجل ===== */
+  .history-item{
+    display:flex; align-items:center; gap:12px; padding:14px 6px;
+    border-bottom:1px solid var(--border); cursor:pointer;
+  }
+  .history-item:hover{background:var(--cream)}
+  .history-item .h-main{flex:1; min-width:0}
+  .history-item .h-main b{display:block; font-size:15px}
+  .history-item .h-main small{color:var(--muted); font-size:13px}
+  .history-score{
+    font-family:'Noto Kufi Arabic',sans-serif; font-weight:800; font-size:16px; color:var(--teal);
+    background:var(--teal-soft); border:1px solid var(--teal-border); padding:5px 14px; border-radius:999px; white-space:nowrap;
+  }
+  .history-del{
+    background:none; border:none; color:var(--danger); font-size:19px; padding:6px; border-radius:8px;
+  }
+  .history-del:hover{background:var(--danger-bg)}
+
+  /* ===== المودال ===== */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(15,29,27,.62); z-index:200;
+    display:flex; align-items:center; justify-content:center; padding:18px;
+    animation:fadeIn .2s ease;
+  }
+  .modal{
+    background:var(--paper); color:var(--ink); width:100%; max-width:520px; max-height:88vh; overflow-y:auto;
+    border-radius:18px; padding:24px; position:relative; box-shadow:0 20px 60px rgba(0,0,0,.35);
+    border-top:5px solid var(--teal); animation:popIn .25s ease;
+  }
+  .modal.gold{border-top-color:var(--gold)}
+  .modal.danger{border-top-color:var(--danger)}
+  .modal h3{margin:0 0 8px; font-size:19px; color:var(--teal)}
+  .modal.danger h3{color:var(--danger)}
+  .modal .modal-body{font-size:15.5px; line-height:1.9; color:var(--ink)}
+  .modal .modal-body p{margin:0 0 8px}
+  .modal .modal-body .muted{color:var(--muted); font-size:14px}
+  .modal-actions{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+  .modal-actions .btn-primary,.modal-actions .btn-outline,.modal-actions .btn-danger,.modal-actions .btn-soft{margin-top:0; width:auto; flex:1; padding:12px 10px}
+  .modal-close{
+    position:absolute; top:12px; left:14px; background:var(--cream); border:1px solid var(--border);
+    width:34px; height:34px; border-radius:50%; font-size:16px; color:var(--muted); line-height:1;
+  }
+  .modal input[type="password"],.modal input[type="text"]{
+    width:100%; padding:12px 14px; border:2px solid var(--border); border-radius:10px;
+    background:var(--paper); color:var(--ink); font-size:16px; margin-top:10px;
+  }
+  .modal input:focus{outline:none; border-color:var(--teal)}
+
+  /* ===== Toast ===== */
+  #toast{
+    position:fixed; bottom:24px; right:50%; transform:translateX(50%) translateY(20px);
+    background:var(--navy); color:#fff; padding:12px 22px; border-radius:999px; font-weight:700;
+    font-size:14.5px; z-index:300; opacity:0; pointer-events:none; transition:.3s;
+    box-shadow:0 8px 24px rgba(0,0,0,.3); max-width:90vw; text-align:center;
+    border-bottom:3px solid var(--gold);
+  }
+  #toast.show{opacity:1; transform:translateX(50%) translateY(0)}
+
+  /* ===== أزرار عائمة ===== */
+  .fab{
+    position:fixed; bottom:20px; width:52px; height:52px; border-radius:50%; z-index:100;
+    border:none; color:#fff; font-size:20px; box-shadow:0 4px 12px rgba(0,0,0,.3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  #backToTop{left:20px; background:var(--teal); display:none}
+  #autoSolveBtn{right:20px; background:var(--navy); opacity:.75; border-bottom:3px solid var(--gold)}
+
+  .load-error{
+    border:2px dashed var(--danger-border); background:var(--danger-bg);
+    border-radius:14px; padding:18px; margin-top:14px; font-size:15px;
+  }
+  .load-error b{color:var(--danger)}
+  .resume-banner{
+    border:2px solid var(--gold); background:var(--gold-soft); border-radius:14px;
+    padding:14px 16px; margin-top:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+  }
+  .resume-banner p{margin:0; flex:1; font-size:14.5px}
+  .resume-banner .btn-primary{width:auto; margin:0; padding:10px 20px; font-size:14.5px}
+  .foot-note{text-align:center; color:var(--muted); font-size:13px; margin-top:26px; line-height:1.9}
+  .foot-note b{color:var(--gold-dark)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">⚖</div>
+      <div>
+        <b>قانون العمل — بنك الأسئلة</b>
+        <small>قانون العمل الجديد رقم 14 لسنة 2025 • د. إسراء حشيش</small>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر">🌓</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== الغلاف ===== -->
+  <section class="hero fade-in">
+    <div class="hero-inner">
+      <span class="eyebrow">جامعة الإسكندرية • كلية الحقوق • الفرقة الثالثة</span>
+      <h1>بنك أسئلة قانون العمل</h1>
+      <p>امتحانا <b>2024-2025</b> و <b>2025-2026</b> بقضيتيهما، محلولين وفق <b>القانون الجديد</b>،<br>إضافة إلى الأسئلة المتوقعة على المنهج كاملًا بأسلوب الدكتورة.</p>
+      <div class="stat-row">
+        <div class="stat"><b id="statTotal">293</b><span>سؤالًا كاملًا</span></div>
+        <div class="stat"><b id="statExams">69</b><span>سؤال امتحانات</span></div>
+        <div class="stat"><b id="statExpected">224</b><span>سؤالًا متوقعًا</span></div>
+        <div class="stat"><b>2</b><span>قضيتان</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== شاشة الإعداد ===== -->
+  <div id="setup-view" class="fade-in">
+    <div class="card">
+      <span class="section-label">ابدأ الحل</span>
+      <h2>اختر ماذا تريد أن تحل <span class="gold">؟</span></h2>
+      <p class="sub">في أوضاع الامتحانات يأتي كل امتحان بنفس ترتيب ورقته تمامًا: القضية أولًا، ثم الأسئلة من 1 حتى آخر سؤال.</p>
+
+      <div class="modes" id="modes"></div>
+
+      <!-- عدد مخصص -->
+      <div id="custom-count-box" class="custom-count hidden">
+        <b>كم سؤالًا متوقعًا تريد أن تحل؟</b>
+        <div class="chips" id="count-chips">
+          <button type="button" class="chip" data-count="25">25</button>
+          <button type="button" class="chip selected" data-count="50">50</button>
+          <button type="button" class="chip" data-count="100">100</button>
+          <button type="button" class="chip" data-count="150">150</button>
+          <button type="button" class="chip" data-count="200">200</button>
+          <input type="number" id="custom-count-input" class="chip-input" min="1" max="224" value="50" aria-label="عدد أسئلة مخصص">
+        </div>
+        <small>اختر رقمًا جاهزًا أو اكتب أي عدد من 1 إلى 224 سؤالًا متوقعًا.</small>
+      </div>
+
+      <!-- التبديل العشوائي -->
+      <div id="shuffle-row" class="toggle-row hidden">
+        <label class="switch" for="q-shuffle">
+          <input type="checkbox" id="q-shuffle">
+          <span class="slider"></span>
+        </label>
+        <div class="txt">
+          <b>ترتيب عشوائي</b>
+          <small id="shuffle-hint">خلط ترتيب الأسئلة</small>
+        </div>
+        <span class="toggle-state" id="shuffle-state">متوقف</span>
+      </div>
+      <div id="shuffle-fixed-note" class="toggle-row hidden" style="border-style:dashed">
+        <div class="txt">
+          <b>🔒 الترتيب ثابت كما في ورقة الامتحان</b>
+          <small>القضية تأتي في موضعها أولًا، ثم الأسئلة بترتيبها الأصلي، لأن بعض الأسئلة مربوط بوقائع القضية.</small>
+        </div>
+      </div>
+
+      <div id="load-error" class="load-error hidden">
+        <b>تعذّر تحميل ملف الأسئلة (293.json).</b><br>
+        تأكد أن ملف <b>293.json</b> موجود بجانب ملف <b>index.html</b> في نفس المجلد، ثم أعد تحميل الصفحة — أو اختر الملف يدويًا من جهازك:
+        <div style="margin-top:12px">
+          <button class="btn-soft" onclick="document.getElementById('json-file-input').click()">📂 اختر ملف 293.json من جهازك</button>
+          <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" onchange="loadJsonFromFile(this.files[0])">
+        </div>
+      </div>
+
+      <div id="resume-banner" class="resume-banner hidden">
+        <p>⏳ <b>لديك امتحان لم يكتمل.</b><br><span id="resume-text" style="color:var(--muted)"></span></p>
+        <button class="btn-primary" onclick="resumeFromBanner()">استئناف الامتحان</button>
+        <button class="btn-ghost" onclick="discardActiveQuiz()">تجاهله</button>
+      </div>
+
+      <button class="btn-primary" id="startBtn" onclick="startQuiz()">▶ ابدأ الحل</button>
+      <button class="btn-outline" onclick="showHistory()">📜 سجل الامتحانات <span id="history-count"></span></button>
+    </div>
+
+    <p class="foot-note">
+      الأسئلة 7 و8 و9 و28 من امتحان 2024 لها خيار خامس <b>«هـ»</b>، لأن إجابتها الصحيحة وفق القانون الجديد<br>
+      لم تكن موجودة أصلًا في الخيارات الأربعة. • زمن امتحان الدكتورة الأصلي: <b>ساعتان</b>.
+    </p>
+  </div>
+
+  <!-- ===== شاشة الامتحان ===== -->
+  <div id="quiz-view" class="hidden">
+    <div class="quiz-bar">
+      <div class="quiz-bar-top">
+        <span class="quiz-mode" id="quiz-mode-label"></span>
+        <span class="timer" id="timer">02:00:00</span>
+        <div class="spacer"></div>
+        <button class="btn-ghost" onclick="exitQuiz()">خروج</button>
+        <button class="btn-submit" onclick="askFinish()">تسليم ✓</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0 / 0</span>
+      </div>
+    </div>
+    <div id="questions-list"></div>
+  </div>
+
+  <!-- ===== شاشة النتيجة ===== -->
+  <div id="result-view" class="hidden">
+    <div class="card result-hero fade-in">
+      <div class="score-ring"><b id="final-score">0 / 0</b><span id="final-pct">0%</span></div>
+      <p class="result-msg" id="result-msg"></p>
+      <p class="result-sub" id="result-sub"></p>
+      <div class="stats-grid">
+        <div class="stat-box ok"><b id="stat-correct">0</b><span>إجابة صحيحة</span></div>
+        <div class="stat-box bad"><b id="stat-wrong">0</b><span>إجابة خاطئة</span></div>
+        <div class="stat-box na"><b id="stat-blank">0</b><span>بدون إجابة</span></div>
+        <div class="stat-box"><b id="stat-time">—</b><span>الوقت المستغرق</span></div>
+      </div>
+      <div class="filters" id="review-filters">
+        <button class="filter-btn active" data-filter="all" onclick="filterReview('all', this)">عرض الكل</button>
+        <button class="filter-btn ok" data-filter="correct" onclick="filterReview('correct', this)">الصح فقط ✅</button>
+        <button class="filter-btn bad" data-filter="wrong" onclick="filterReview('wrong', this)">الأخطاء فقط ❌</button>
+        <button class="filter-btn" data-filter="blank" onclick="filterReview('blank', this)">بدون إجابة ○</button>
+      </div>
+      <button class="btn-primary" style="max-width:280px" onclick="backToSetup()">امتحان جديد</button>
+    </div>
+    <div id="stats-section" class="card fade-in">
+      <h3 style="margin:0 0 6px">📊 تحليل الأداء</h3>
+      <canvas id="performanceChart" height="120"></canvas>
+      <div id="time-stats" style="margin-top:12px; font-weight:700; color:var(--teal); text-align:center"></div>
+    </div>
+    <p class="review-note" id="review-note"></p>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<!-- أزرار عائمة -->
+<button id="backToTop" class="fab" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="العودة للأعلى">↑</button>
+<button id="autoSolveBtn" class="fab hidden" onclick="askForPassword()" title="حل تلقائي">🔑</button>
+
+<!-- جذر المودال + التوست -->
+<div id="modal-root"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   بنك أسئلة قانون العمل — قانون 14 لسنة 2025
+   - يقرأ 293.json (أو Questions.json كبديل) من نفس المجلد
+   - القضيتان داخل الـ JSON في قسمي الامتحانين، وتظهران في موضعهما
+   - يدعم الخيار الخامس (E / هـ) تلقائيًا لأي سؤال به 5 اختيارات
+   - لا يوجد alert / confirm / prompt في هذا الملف إطلاقًا —
+     كل النوافذ تتم عبر نظام المودال الموحد openModal()
+   ============================================================ */
+
+const AR_LETTER = { A:"أ", B:"ب", C:"ج", D:"د", E:"هـ" };
+const LS_ACTIVE = "active_quiz_v5";
+const LS_HISTORY = "quiz_history_v5";
+const LS_THEME = "theme";
+const PASSWORD_HASH = "0559aadba9e29b9a271ec93982f3273575085931938fdbf940ae99f8bb128e30";
+
+let bank = null;            // بيانات 293.json كاملة
+let sections = {};          // {exam-2024-2025: {...}, exam-2025-2026: {...}, expected: {...}}
+let flatQuestions = [];
+let selectedMode = "exam2024";
+let customCount = 50;
+let currentItems = [];      // [{type:'case'|'question', ...}] بترتيب الحل الفعلي
+let currentQuiz = [];       // أسئلة فقط (بدون القضايا) — للعدّاد والنتيجة
+let userAnswers = {};       // {questionId: 'A'..'E'}
+let quizMeta = null;        // {modeId, modeLabel, date}
+let timer = null, timeLeft = 0, initialTime = 0;
+let chartInstance = null;
+
+/* ================= أدوات مساعدة ================= */
+function esc(s){
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function shuffleArr(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+}
+function fmtDuration(sec){
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if(h > 0) return `${h} س ${m} د`;
+  if(m > 0) return `${m} د ${s} ث`;
+  return `${s} ث`;
+}
+function sectionLabel(q){
+  if(q.section === "exam-2024-2025") return "امتحان 2024-2025";
+  if(q.section === "exam-2025-2026") return "امتحان 2025-2026";
+  return "سؤال متوقع";
+}
+function sectionClass(q){
+  return q.section === "expected" ? "expected" : "exam";
+}
+function choiceText(q, key){
+  const c = (q.choices || []).find(x => x.key === key);
+  return c ? c.text : "";
+}
+
+/* ================= نظام المودال الموحد =================
+   بديل alert / confirm / prompt — يرجع Promise بالقيمة المختارة */
+function openModal({ title, body = "", buttons = [], tone = "", dismissible = true }){
+  return new Promise(resolve => {
+    const root = document.getElementById("modal-root");
+    root.innerHTML = `
+      <div class="modal-overlay" id="modal-overlay">
+        <div class="modal ${tone}" role="dialog" aria-modal="true">
+          ${dismissible ? `<button class="modal-close" id="modal-close" aria-label="إغلاق">✕</button>` : ""}
+          <h3>${esc(title)}</h3>
+          <div class="modal-body">${body}</div>
+          <div class="modal-actions" id="modal-actions"></div>
+        </div>
+      </div>`;
+    const close = (value) => { root.innerHTML = ""; resolve(value); };
+    const actions = document.getElementById("modal-actions");
+    buttons.forEach(b => {
+      const btn = document.createElement("button");
+      btn.className = b.cls || "btn-primary";
+      btn.textContent = b.label;
+      btn.onclick = () => {
+        if(b.onClick){
+          const v = b.onClick();
+          if(v === false) return; // إبقاء المودال مفتوحًا (مثل خطأ في الإدخال)
+        }
+        close(b.value !== undefined ? b.value : true);
+      };
+      actions.appendChild(btn);
+    });
+    if(dismissible){
+      document.getElementById("modal-close").onclick = () => close(null);
+      document.getElementById("modal-overlay").addEventListener("click", e => {
+        if(e.target.id === "modal-overlay") close(null);
+      });
+    }
+    const firstBtn = actions.querySelector("button");
+    if(firstBtn) firstBtn.focus();
+  });
+}
+function showInfo(title, bodyHtml, tone = ""){
+  return openModal({ title, body: bodyHtml, tone, buttons: [{ label: "حسنًا", cls: "btn-primary", value: true }] });
+}
+function showConfirm(title, bodyHtml, confirmLabel = "تأكيد", tone = ""){
+  return openModal({
+    title, body: bodyHtml, tone,
+    buttons: [
+      { label: confirmLabel, cls: tone === "danger" ? "btn-danger" : "btn-primary", value: true },
+      { label: "إلغاء", cls: "btn-soft", value: false },
+    ],
+  });
+}
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){
+    const ov = document.getElementById("modal-overlay");
+    if(ov){ document.getElementById("modal-root").innerHTML = ""; }
+  }
+});
+
+/* ================= تحميل البيانات ================= */
+async function fetchBank(){
+  const names = ["293.json", "Questions.json", "questions.json"];
+  for(const name of names){
+    try{
+      const res = await fetch(name, { cache: "no-store" });
+      if(res.ok) return await res.json();
+    }catch(e){ /* جرّب الاسم التالي */ }
+  }
+  return null;
+}
+function normalizeBank(data){
+  if(!data) return false;
+  flatQuestions = data.questions || [];
+  if(!flatQuestions.length) return false;
+  sections = {};
+  if(Array.isArray(data.sections) && data.sections.length){
+    data.sections.forEach(s => { sections[s.id] = s; });
+  }else{
+    // توافق مع نسخة JSON مسطّحة قديمة: قسّم 35 / 34 / الباقي
+    sections = {
+      "exam-2024-2025": { id:"exam-2024-2025", kind:"exam", title:"امتحان 2024-2025", date:"2025-01-18", weekday:"السبت", model:2, duration_minutes:120, case:null, questions: flatQuestions.slice(0,35) },
+      "exam-2025-2026": { id:"exam-2025-2026", kind:"exam", title:"امتحان 2025-2026", date:"2026-01-15", weekday:"الخميس", model:2, duration_minutes:120, case:null, questions: flatQuestions.slice(35,69) },
+      "expected": { id:"expected", kind:"expected", title:"الأسئلة المتوقعة", questions: flatQuestions.slice(69) },
+    };
+  }
+  // أكمل الحقول المشتقة لأي سؤال ينقصه section/num/global
+  flatQuestions.forEach((q, i) => {
+    q.global = q.global ?? (i + 1);
+    q.id = q.id ?? ("q" + String(q.global).padStart(3, "0"));
+    if(!q.section){
+      q.section = q.global <= 35 ? "exam-2024-2025" : q.global <= 69 ? "exam-2025-2026" : "expected";
+    }
+    q.num = q.num ?? (q.section === "exam-2024-2025" ? q.global : q.section === "exam-2025-2026" ? q.global - 35 : q.global - 69);
+  });
+  bank = data;
+  return true;
+}
+function loadJsonFromFile(file){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(normalizeBank(data)){
+        document.getElementById("load-error").classList.add("hidden");
+        buildModesUI();
+        showToast("تم تحميل ملف الأسئلة بنجاح ✓");
+      }else{
+        showInfo("ملف غير صالح", "<p>الملف المختار لا يحتوي على أسئلة بصيغة صحيحة.</p>");
+      }
+    }catch(e){
+      showInfo("تعذّر قراءة الملف", "<p>الملف المختار ليس ملف JSON صالحًا.</p>");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+/* ================= أوضاع الحل الستة ================= */
+function getModes(){
+  const e24 = sections["exam-2024-2025"], e25 = sections["exam-2025-2026"], exp = sections["expected"];
+  const n24 = e24 ? e24.questions.length : 0;
+  const n25 = e25 ? e25.questions.length : 0;
+  const nExp = exp ? exp.questions.length : 0;
+  return [
+    { id:"exam2024", title:"امتحان 2024-2025", desc:"السبت 18/1/2025 • نموذج (2) • ساعتان — القضية أولًا ثم الأسئلة بترتيب الورقة.", count:n24, hasCase:!!(e24 && e24.case), shuffle:false, hint:"" },
+    { id:"exam2025", title:"امتحان 2025-2026", desc:"الخميس 15/1/2026 • نموذج (2) • ساعتان — القضية أولًا ثم الأسئلة بترتيب الورقة.", count:n25, hasCase:!!(e25 && e25.case), shuffle:false, hint:"" },
+    { id:"expected", title:"الأسئلة المتوقعة", desc:"كل الأسئلة المتوقعة على المنهج كاملًا، مع تركيز على الأجزاء الجديدة التي لم ترد في الامتحانين.", count:nExp, hasCase:false, shuffle:true, hint:"خلط ترتيب الأسئلة المتوقعة كلها." },
+    { id:"exams", title:"الامتحانان معًا", desc:"امتحان 2024-2025 بقضيته، ثم امتحان 2025-2026 بقضيته — كلٌّ بترتيب ورقته الأصلي.", count:n24 + n25, hasCase:true, shuffle:false, hint:"" },
+    { id:"all", title:"كل الأسئلة", desc:"الامتحانان بقضيتيهما أولًا بترتيبهما الأصلي، ثم الأسئلة المتوقعة بعدهما.", count:n24 + n25 + nExp, hasCase:true, shuffle:true, hint:"يخلط الأسئلة المتوقعة فقط — الامتحانان يبقيان بترتيبهما الأصلي والقضيتان في مكانهما." },
+    { id:"custom", title:"عدد محدد من الأسئلة المتوقعة", desc:"اختر عددًا من الأسئلة المتوقعة فقط — مثلًا 25 أو 50 أو 100 سؤال.", count:null, hasCase:false, shuffle:true, hint:"خلط ترتيب الأسئلة المختارة." },
+  ];
+}
+function buildModesUI(){
+  const wrap = document.getElementById("modes");
+  wrap.innerHTML = "";
+  getModes().forEach(m => {
+    const label = document.createElement("label");
+    label.className = "mode" + (m.id === selectedMode ? " selected" : "");
+    label.dataset.mode = m.id;
+    const countHtml = m.count === null
+      ? `<span class="count">حسب اختيارك • حتى ${sections["expected"] ? sections["expected"].questions.length : 0} سؤالًا</span>`
+      : `<span class="count">${m.count} سؤالًا</span>`;
+    label.innerHTML = `
+      <input type="radio" name="mode" value="${m.id}" ${m.id === selectedMode ? "checked" : ""}>
+      <h3>${esc(m.title)}</h3>
+      <p>${esc(m.desc)}</p>
+      ${countHtml}
+      ${m.hasCase ? `<span class="case-tag">📄 يشمل القضية</span>` : ""}`;
+    label.addEventListener("click", () => selectMode(m.id));
+    wrap.appendChild(label);
+  });
+  const total = flatQuestions.length;
+  const nExp = sections["expected"] ? sections["expected"].questions.length : 0;
+  const nEx = total - nExp;
+  document.getElementById("statTotal").textContent = total;
+  document.getElementById("statExams").textContent = nEx;
+  document.getElementById("statExpected").textContent = nExp;
+  updateModeUI();
+  updateHistoryCount();
+}
+function selectMode(id){
+  selectedMode = id;
+  document.querySelectorAll(".mode").forEach(el => el.classList.toggle("selected", el.dataset.mode === id));
+  updateModeUI();
+}
+function updateModeUI(){
+  const mode = getModes().find(m => m.id === selectedMode);
+  if(!mode) return;
+  const shuffleRow = document.getElementById("shuffle-row");
+  const fixedNote = document.getElementById("shuffle-fixed-note");
+  const customBox = document.getElementById("custom-count-box");
+  customBox.classList.toggle("hidden", selectedMode !== "custom");
+  if(mode.shuffle){
+    shuffleRow.classList.remove("hidden");
+    fixedNote.classList.add("hidden");
+    document.getElementById("shuffle-hint").textContent = mode.hint;
+  }else{
+    shuffleRow.classList.add("hidden");
+    fixedNote.classList.remove("hidden");
+  }
+  updateShuffleState();
+}
+function updateShuffleState(){
+  const box = document.getElementById("q-shuffle");
+  const state = document.getElementById("shuffle-state");
+  state.textContent = box.checked ? "مفعّل" : "متوقف";
+  state.classList.toggle("on", box.checked);
+}
+document.getElementById("q-shuffle").addEventListener("change", updateShuffleState);
+document.querySelectorAll("#count-chips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#count-chips .chip").forEach(c => c.classList.remove("selected"));
+    chip.classList.add("selected");
+    customCount = parseInt(chip.dataset.count, 10);
+    document.getElementById("custom-count-input").value = customCount;
+  });
+});
+document.getElementById("custom-count-input").addEventListener("input", e => {
+  const max = sections["expected"] ? sections["expected"].questions.length : 224;
+  let v = parseInt(e.target.value, 10);
+  if(isNaN(v)) v = 1;
+  v = Math.min(Math.max(v, 1), max);
+  customCount = v;
+  document.querySelectorAll("#count-chips .chip").forEach(c =>
+    c.classList.toggle("selected", parseInt(c.dataset.count, 10) === v));
+});
+
+/* ================= بناء قائمة الحل ================= */
+function caseItem(section){
+  return { type:"case", sectionId: section.id, title: section.case.title || "القضية",
+           examTitle: section.title, text: section.case.text, note: section.note || "" };
+}
+function qItem(q){ return { type:"question", q }; }
+
+function buildItems(){
+  const shuffle = document.getElementById("q-shuffle").checked;
+  const e24 = sections["exam-2024-2025"], e25 = sections["exam-2025-2026"], exp = sections["expected"];
+  const exam24Items = [...(e24 && e24.case ? [caseItem(e24)] : []), ...e24.questions.map(qItem)];
+  const exam25Items = [...(e25 && e25.case ? [caseItem(e25)] : []), ...e25.questions.map(qItem)];
+  const expectedQs = exp ? [...exp.questions] : [];
+  let items = [], questions = [], modeLabel = "", durationSec = 0;
+
+  if(selectedMode === "exam2024"){
+    items = exam24Items; modeLabel = "امتحان 2024-2025"; durationSec = 120 * 60;
+  }else if(selectedMode === "exam2025"){
+    items = exam25Items; modeLabel = "امتحان 2025-2026"; durationSec = 120 * 60;
+  }else if(selectedMode === "expected"){
+    const qs = shuffle ? shuffleArr(expectedQs) : expectedQs;
+    items = qs.map(qItem); modeLabel = "الأسئلة المتوقعة"; durationSec = qs.length * 60;
+  }else if(selectedMode === "exams"){
+    items = [...exam24Items, ...exam25Items]; modeLabel = "امتحان 2024-2025 + امتحان 2025-2026"; durationSec = 120 * 60;
+  }else if(selectedMode === "all"){
+    const qs = shuffle ? shuffleArr(expectedQs) : expectedQs;
+    items = [...exam24Items, ...exam25Items, ...qs.map(qItem)];
+    modeLabel = "كل الأسئلة (الامتحانان + المتوقعة)"; durationSec = items.filter(i => i.type === "question").length * 60;
+  }else{ // custom
+    const pool = shuffle ? shuffleArr(expectedQs) : expectedQs;
+    const qs = pool.slice(0, Math.min(customCount, pool.length));
+    items = qs.map(qItem);
+    modeLabel = `أسئلة متوقعة — ${qs.length} سؤالًا`; durationSec = qs.length * 60;
+  }
+  questions = items.filter(i => i.type === "question").map(i => i.q);
+  return { items, questions, modeLabel, durationSec };
+}
+
+/* ================= بدء / استئناف الامتحان ================= */
+function startQuiz(){
+  if(!bank){ showInfo("لا توجد أسئلة بعد", "<p>لم يتم تحميل ملف الأسئلة. تأكد من وجود <b>293.json</b> بجانب هذه الصفحة.</p>"); return; }
+  const active = localStorage.getItem(LS_ACTIVE);
+  if(active){
+    showConfirm("امتحان جارٍ بالفعل",
+      "<p>لديك امتحان لم يكتمل محفوظ. بدء امتحان جديد سيستبدله.</p><p class=\"muted\">يمكنك بدلًا من ذلك استئناف الامتحان الجاري من الشريط الذهبي أعلى الصفحة.</p>",
+      "ابدأ جديدًا", "danger").then(ok => { if(ok){ localStorage.removeItem(LS_ACTIVE); actuallyStart(); } });
+    return;
+  }
+  actuallyStart();
+}
+function actuallyStart(){
+  const built = buildItems();
+  currentItems = built.items;
+  currentQuiz = built.questions;
+  userAnswers = {};
+  quizMeta = { modeId: selectedMode, modeLabel: built.modeLabel, date: new Date().toLocaleString("ar-EG") };
+  initialTime = built.durationSec;
+  timeLeft = built.durationSec;
+  document.getElementById("autoSolveBtn").classList.remove("hidden");
+  renderAndStart();
+  saveProgress();
+  showToast("بالتوفيق يا مصطفى ✍️");
+}
+function resumeFromBanner(){
+  const raw = localStorage.getItem(LS_ACTIVE);
+  if(!raw) return;
+  resumeQuiz(JSON.parse(raw));
+}
+async function discardActiveQuiz(){
+  const ok = await showConfirm("تجاهل الامتحان الجاري؟",
+    "<p>سيتم حذف تقدم الامتحان غير المكتمل نهائيًا.</p>", "تجاهل", "danger");
+  if(ok){
+    localStorage.removeItem(LS_ACTIVE);
+    document.getElementById("resume-banner").classList.add("hidden");
+    showToast("تم تجاهل الامتحان الجاري");
+  }
+}
+function resumeQuiz(data){
+  currentItems = data.items;
+  currentQuiz = data.items.filter(i => i.type === "question").map(i => i.q);
+  userAnswers = data.answers || {};
+  quizMeta = data.meta || { modeId:"", modeLabel:"امتحان مستأنف", date:"" };
+  initialTime = data.initialTime || data.timeLeft || 3600;
+  timeLeft = data.timeLeft;
+  document.getElementById("autoSolveBtn").classList.remove("hidden");
+  renderAndStart();
+}
+function renderAndStart(){
+  document.getElementById("setup-view").classList.add("hidden");
+  document.getElementById("result-view").classList.add("hidden");
+  document.getElementById("stats-section").classList.add("hidden");
+  document.getElementById("quiz-view").classList.remove("hidden");
+  document.getElementById("quiz-mode-label").textContent = quizMeta.modeLabel;
+  renderQuestions();
+  updateProgress();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ================= عرض الأسئلة ================= */
+function renderQuestions(){
+  const container = document.getElementById("questions-list");
+  container.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  let qIndex = 0;
+  currentItems.forEach((item) => {
+    if(item.type === "case"){
+      const card = document.createElement("div");
+      card.className = "case-card fade-in";
+      card.innerHTML = `
+        <div class="case-head">
+          <div class="case-ico">📄</div>
+          <h3>${esc(item.title)} — ${esc(item.examTitle)}</h3>
+          <span class="case-exam">اقرأها أولًا • الأسئلة التالية مربوطة بوقائعها</span>
+        </div>
+        ${item.note ? `<p class="case-note">${esc(item.note)}</p>` : ""}
+        <p class="case-text" id="case-text-${esc(item.sectionId)}">${esc(item.text)}</p>
+        <button class="case-toggle" onclick="toggleCase('${esc(item.sectionId)}', this)">طيّ القضية ↑</button>`;
+      fragment.appendChild(card);
+      return;
+    }
+    const q = item.q;
+    qIndex++;
+    const card = document.createElement("div");
+    card.id = `card-${q.id}`;
+    card.className = `card q-card fade-in ${userAnswers[q.id] ? "is-answered" : ""}`;
+    if(qIndex <= 30) card.style.animationDelay = `${Math.min(qIndex, 30) * 0.04}s`;
+    const hasFive = (q.choices || []).length >= 5;
+    card.innerHTML = `
+      <div class="q-badges">
+        <span class="badge ${sectionClass(q)}">${esc(sectionLabel(q))}</span>
+        ${hasFive ? `<span class="badge five">خيار خامس «هـ»</span>` : ""}
+      </div>
+      <div class="q-head">
+        <div class="q-num">${q.global}</div>
+        <p class="q-title">${esc(q.question)}</p>
+      </div>
+      ${q.choices.map(c => `
+        <label class="choice ${userAnswers[q.id] === c.key ? "selected" : ""}">
+          <input type="radio" name="q-${esc(q.id)}" value="${esc(c.key)}"
+            ${userAnswers[q.id] === c.key ? "checked" : ""}
+            onchange="markAnswered('${esc(q.id)}', '${esc(c.key)}')">
+          <span class="letter">${esc(AR_LETTER[c.key] || c.key)} <span class="lat">${esc(c.key)}</span></span>
+          <span>${esc(c.text)}</span>
+        </label>`).join("")}`;
+    fragment.appendChild(card);
+  });
+  container.appendChild(fragment);
+}
+function toggleCase(sectionId, btn){
+  const p = document.getElementById(`case-text-${sectionId}`);
+  if(!p) return;
+  const collapsed = p.classList.toggle("collapsed");
+  btn.textContent = collapsed ? "عرض القضية كاملة ↓" : "طيّ القضية ↑";
+}
+function markAnswered(qId, key){
+  userAnswers[qId] = key;
+  const card = document.getElementById(`card-${qId}`);
+  if(card){
+    card.classList.add("is-answered");
+    card.querySelectorAll(".choice").forEach(l => {
+      const input = l.querySelector("input");
+      l.classList.toggle("selected", input && input.value === key);
+    });
+  }
+  updateProgress();
+  saveProgress();
+}
+function updateProgress(){
+  const answered = currentQuiz.filter(q => userAnswers[q.id]).length;
+  const total = currentQuiz.length;
+  document.getElementById("progress-text").textContent = `أجبت على ${answered} من ${total}`;
+  document.getElementById("progress-fill").style.width = total ? `${Math.round((answered / total) * 100)}%` : "0%";
+}
+function saveProgress(){
+  if(!currentItems.length) return;
+  localStorage.setItem(LS_ACTIVE, JSON.stringify({
+    items: currentItems, answers: userAnswers, timeLeft, initialTime, meta: quizMeta,
+  }));
+}
+
+/* ================= المؤقت ================= */
+function startTimer(){
+  clearInterval(timer);
+  const el = document.getElementById("timer");
+  const tick = () => {
+    el.textContent = fmtTime(timeLeft);
+    el.classList.toggle("low", timeLeft <= 300 && timeLeft > 0);
+  };
+  tick();
+  timer = setInterval(() => {
+    timeLeft--;
+    if(timeLeft % 5 === 0) saveProgress();
+    tick();
+    if(timeLeft <= 0){ finishQuiz(true); }
+  }, 1000);
+}
+
+/* ================= التسليم والنتائج ================= */
+async function askFinish(){
+  const unanswered = currentQuiz.filter(q => !userAnswers[q.id]).length;
+  const answered = currentQuiz.length - unanswered;
+  const ok = await showConfirm("تسليم الامتحان؟",
+    `<p>أجبت على <b>${answered}</b> من <b>${currentQuiz.length}</b> سؤالًا.</p>
+     ${unanswered > 0 ? `<p>⚠️ ما زال لديك <b>${unanswered}</b> سؤالًا بدون إجابة — ستُحسب خاطئة.</p>` : `<p>✅ أجبت على كل الأسئلة.</p>`}
+     <p class="muted">الوقت المتبقي: ${fmtTime(timeLeft)}</p>`,
+    "تأكيد التسليم");
+  if(ok) finishQuiz(false);
+}
+function finishQuiz(timeUp){
+  clearInterval(timer);
+  localStorage.removeItem(LS_ACTIVE);
+  document.getElementById("autoSolveBtn").classList.add("hidden");
+  let score = 0;
+  currentQuiz.forEach(q => { if(userAnswers[q.id] === q.correctAnswer) score++; });
+  const timeSpent = Math.max(0, initialTime - timeLeft);
+  saveToHistory(score, currentQuiz.length, timeSpent);
+  showResults(score, timeSpent, timeUp);
+  if(timeUp) showToast("انتهى الوقت — تم التسليم تلقائيًا ⏰");
+}
+function showResults(score, timeSpent, timeUp){
+  document.getElementById("quiz-view").classList.add("hidden");
+  document.getElementById("setup-view").classList.add("hidden");
+  document.getElementById("result-view").classList.remove("hidden");
+  document.getElementById("stats-section").classList.remove("hidden");
+  const total = currentQuiz.length;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const correct = score;
+  const blank = currentQuiz.filter(q => !userAnswers[q.id]).length;
+  const wrong = total - correct - blank;
+  document.getElementById("final-score").textContent = `${score} / ${total}`;
+  document.getElementById("final-pct").textContent = `${pct}% — ${quizMeta.modeLabel}`;
+  document.getElementById("result-msg").textContent =
+    pct >= 90 ? "ممتاز! مستوى الدكتورة نفسه 🏆" :
+    pct >= 75 ? "أحسنت! راجع أخطاءك وستصل للامتياز 👏" :
+    pct >= 60 ? "جيد — ركّز على مراجعة الأخطاء 📚" :
+    "لا بأس — المراجعة الآن أهم من النتيجة 💪";
+  document.getElementById("result-sub").textContent =
+    (timeUp ? "انتهى الوقت وتم التسليم تلقائيًا. " : "") + `${quizMeta.modeLabel} • ${quizMeta.date || ""}`;
+  document.getElementById("stat-correct").textContent = correct;
+  document.getElementById("stat-wrong").textContent = wrong;
+  document.getElementById("stat-blank").textContent = blank;
+  document.getElementById("stat-time").textContent = fmtDuration(timeSpent);
+  document.getElementById("time-stats").textContent =
+    `⏱️ متوسط وقت السؤال في هذا الامتحان: ${total ? (timeSpent / total).toFixed(1) : 0} ثانية`;
+  document.getElementById("review-note").innerHTML =
+    `مراجعة الأسئلة بنفس ترتيب <b>${esc(quizMeta.modeLabel)}</b> الذي حللته — والقضية في موضعها الأصلي قبل أسئلتها.`;
+  updateChart();
+  renderReview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderReview(){
+  const review = document.getElementById("review-list");
+  review.innerHTML = "";
+  currentItems.forEach(item => {
+    if(item.type === "case"){
+      const card = document.createElement("div");
+      card.className = "case-card";
+      card.dataset.kind = "case";
+      card.innerHTML = `
+        <div class="case-head">
+          <div class="case-ico">📄</div>
+          <h3>${esc(item.title)} — ${esc(item.examTitle)}</h3>
+          <span class="case-exam">كما وردت في ورقة الامتحان</span>
+        </div>
+        <p class="case-text">${esc(item.text)}</p>`;
+      review.appendChild(card);
+      return;
+    }
+    const q = item.q;
+    const mine = userAnswers[q.id];
+    const isCorrect = mine === q.correctAnswer;
+    const status = !mine ? "blank" : isCorrect ? "correct" : "wrong";
+    const card = document.createElement("div");
+    card.className = `card q-card ${status === "correct" ? "correct" : status === "wrong" ? "wrong" : ""}`;
+    card.dataset.status = status;
+    card.dataset.kind = "question";
+    card.innerHTML = `
+      <div class="q-badges">
+        <span class="badge ${sectionClass(q)}">${esc(sectionLabel(q))}</span>
+        <span class="badge">${isCorrect ? "✅ صحيحة" : mine ? "❌ خاطئة" : "○ بدون إجابة"}</span>
+      </div>
+      <div class="q-head">
+        <div class="q-num">${q.global}</div>
+        <p class="q-title">${esc(q.question)}</p>
+      </div>
+      ${q.choices.map(c => {
+        const cls = c.key === q.correctAnswer ? "correct-answer" : (mine === c.key ? "wrong-answer" : "");
+        const mark = c.key === q.correctAnswer ? "✓ الإجابة الصحيحة" : (mine === c.key ? "✗ إجابتك" : "");
+        return `<div class="choice ${cls}" style="cursor:default">
+          <span class="letter">${esc(AR_LETTER[c.key] || c.key)} <span class="lat">${esc(c.key)}</span></span>
+          <span>${esc(c.text)}</span>
+          ${mark ? `<span class="mark">${mark}</span>` : ""}
+        </div>`;
+      }).join("")}
+      <p class="answer-line"><b>إجابتك:</b>
+        ${mine ? `<span class="${isCorrect ? "ok" : "bad"}">${esc(AR_LETTER[mine])} (${esc(mine)}) — ${esc(choiceText(q, mine))}</span>`
+               : `<span class="bad">لم تجب على هذا السؤال</span>`}
+      </p>
+      ${!isCorrect ? `<p class="answer-line"><b>الإجابة الصحيحة:</b> <span class="ok">${esc(AR_LETTER[q.correctAnswer])} (${esc(q.correctAnswer)}) — ${esc(choiceText(q, q.correctAnswer))}</span></p>` : ""}`;
+    review.appendChild(card);
+  });
+}
+function filterReview(type, btn){
+  document.querySelectorAll("#review-filters .filter-btn").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  document.querySelectorAll("#review-list .card").forEach(card => {
+    if(card.dataset.kind === "case"){ card.classList.remove("hidden"); return; }
+    card.classList.toggle("hidden", type !== "all" && card.dataset.status !== type);
+  });
+}
+function updateChart(){
+  const history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]");
+  const last = history.slice(0, 10).reverse();
+  const ctx = document.getElementById("performanceChart");
+  if(!ctx) return;
+  if(typeof Chart === "undefined" || !last.length){
+    ctx.parentElement.querySelector("canvas").style.display = last.length ? "" : "none";
+    return;
+  }
+  ctx.style.display = "";
+  if(chartInstance) chartInstance.destroy();
+  chartInstance = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: last.map(h => (h.date || "").split(",")[0]),
+      datasets: [{
+        label: "مستوى الأداء %",
+        data: last.map(h => Math.round((h.score / h.total) * 100)),
+        borderColor: "#0d4f4a", backgroundColor: "rgba(13,79,74,.12)",
+        fill: true, tension: 0.4, pointBackgroundColor: "#c9a227", pointBorderColor: "#0d4f4a",
+      }],
+    },
+    options: { scales: { y: { beginAtZero: true, max: 100 } } },
+  });
+}
+
+/* ================= السجل =================
+   كل محاولة محفوظة بأسئلتها وإجاباتها وقضيتها بنفس ترتيب الحل */
+function saveToHistory(score, total, timeSpent){
+  const history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]");
+  history.unshift({
+    id: Date.now(), date: new Date().toLocaleString("ar-EG"),
+    modeId: quizMeta.modeId, modeLabel: quizMeta.modeLabel,
+    score, total, timeSpent,
+    items: currentItems, answers: userAnswers,
+  });
+  localStorage.setItem(LS_HISTORY, JSON.stringify(history.slice(0, 50)));
+  updateHistoryCount();
+}
+function updateHistoryCount(){
+  const history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]");
+  document.getElementById("history-count").textContent = history.length ? `(${history.length})` : "";
+}
+function showHistory(){
+  const history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]");
+  const listHtml = history.length ? history.map(h => `
+    <div class="history-item" onclick="viewOld(${h.id})">
+      <div class="h-main">
+        <b>${esc(h.modeLabel)}</b>
+        <small>${esc(h.date)} • الوقت: ${fmtDuration(h.timeSpent || 0)} • ${h.total} سؤالًا</small>
+      </div>
+      <span class="history-score">${h.score}/${h.total}</span>
+      <button class="history-del" title="حذف هذه المحاولة" onclick="event.stopPropagation(); deleteEntry(${h.id})">🗑️</button>
+    </div>`).join("") : `<p style="color:var(--muted)">السجل فارغ بعد — أكمل أول امتحان وستظهر محاولتك هنا بكل أسئلتها وإجاباتها.</p>`;
+  openModal({
+    title: "📜 سجل الامتحانات",
+    body: `<p class="muted" style="margin-top:0">اضغط على أي محاولة لعرض كل أسئلتها وإجاباتك عليها بنفس ترتيب الامتحان الذي حللته، والقضية في موضعها.</p>
+           <div>${listHtml}</div>`,
+    buttons: [
+      ...(history.length ? [{ label: "مسح السجل كاملًا", cls: "btn-danger", value: "clear",
+          onClick: () => { clearHistory(); return false; } }] : []),
+      { label: "إغلاق", cls: "btn-soft", value: null },
+    ],
+  });
+}
+function viewOld(id){
+  const history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]");
+  const h = history.find(x => x.id === id);
+  if(!h) return;
+  document.getElementById("modal-root").innerHTML = "";
+  userAnswers = h.answers || {};
+  currentItems = h.items || [];
+  currentQuiz = currentItems.filter(i => i.type === "question").map(i => i.q);
+  quizMeta = { modeId: h.modeId, modeLabel: h.modeLabel, date: h.date };
+  showResults(h.score, h.timeSpent || 0, false);
+  showToast("هذه مراجعة محفوظة — ليست محاولة جديدة");
+}
+async function deleteEntry(id){
+  const ok = await showConfirm("حذف هذه المحاولة؟",
+    "<p>سيتم حذف هذه المحاولة من السجل نهائيًا، مع أسئلتها وإجاباتها.</p>", "حذف", "danger");
+  if(!ok) return;
+  const history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]").filter(h => h.id !== id);
+  localStorage.setItem(LS_HISTORY, JSON.stringify(history));
+  updateHistoryCount();
+  showHistory();
+  showToast("تم حذف المحاولة من السجل");
+}
+async function clearHistory(){
+  const ok = await showConfirm("مسح السجل كاملًا؟",
+    "<p>سيتم حذف كل محاولاتك المحفوظة نهائيًا.</p>", "مسح الكل", "danger");
+  if(!ok) return;
+  localStorage.removeItem(LS_HISTORY);
+  updateHistoryCount();
+  document.getElementById("modal-root").innerHTML = "";
+  showToast("تم مسح السجل");
+}
+
+/* ================= الحل التلقائي (بكلمة سر) ================= */
+async function askForPassword(){
+  const result = await openModal({
+    title: "🔑 الحل التلقائي",
+    body: `<p>أدخل كلمة السر لتفعيل الحل التلقائي لكل الأسئلة:</p>
+           <input type="password" id="pw-input" placeholder="كلمة السر" autocomplete="off">
+           <p class="muted" id="pw-error" style="color:var(--danger); display:none; margin-top:8px">كلمة السر خاطئة! لا يمكنك الغش هنا 😉</p>`,
+    buttons: [
+      { label: "تفعيل", cls: "btn-primary", value: "go", onClick: () => false },
+      { label: "إلغاء", cls: "btn-soft", value: null },
+    ],
+  });
+  if(result !== "go") return;
+  const input = document.getElementById("pw-input");
+  const userInput = input ? input.value : "";
+  if(!userInput) return;
+  const buffer = new TextEncoder().encode(userInput);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+  const userHash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+  if(userHash === PASSWORD_HASH){
+    document.getElementById("modal-root").innerHTML = "";
+    autoSolve();
+    showToast("تم التحقق.. أهلاً بك يا مصطفى! 🚀 تم حل جميع الأسئلة بنجاح");
+  }else{
+    const err = document.getElementById("pw-error");
+    if(err) err.style.display = "block";
+    // أعد فتح المودال بإدخال جديد بدل إغلاقه
+    askForPassword();
+  }
+}
+function autoSolve(){
+  currentQuiz.forEach(q => { userAnswers[q.id] = q.correctAnswer; });
+  renderQuestions();
+  updateProgress();
+  saveProgress();
+}
+
+/* ================= خروج / عودة ================= */
+async function exitQuiz(){
+  const ok = await showConfirm("الخروج من الامتحان؟",
+    "<p>سيتم حفظ تقدمك تلقائيًا، ويمكنك استئنافه لاحقًا من الشاشة الرئيسية.</p>", "خروج وحفظ");
+  if(!ok) return;
+  clearInterval(timer);
+  saveProgress();
+  document.getElementById("autoSolveBtn").classList.add("hidden");
+  document.getElementById("quiz-view").classList.add("hidden");
+  document.getElementById("setup-view").classList.remove("hidden");
+  checkResumeBanner();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function backToSetup(){
+  document.getElementById("result-view").classList.add("hidden");
+  document.getElementById("stats-section").classList.add("hidden");
+  document.getElementById("setup-view").classList.remove("hidden");
+  checkResumeBanner();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function checkResumeBanner(){
+  const raw = localStorage.getItem(LS_ACTIVE);
+  const banner = document.getElementById("resume-banner");
+  if(!raw){ banner.classList.add("hidden"); return; }
+  try{
+    const data = JSON.parse(raw);
+    const total = (data.items || []).filter(i => i.type === "question").length;
+    const answered = Object.keys(data.answers || {}).length;
+    document.getElementById("resume-text").textContent =
+      `${data.meta ? data.meta.modeLabel : "امتحان"} — أجبت على ${answered} من ${total} سؤالًا، والوقت المتبقي ${fmtTime(data.timeLeft || 0)}.`;
+    banner.classList.remove("hidden");
+  }catch(e){ banner.classList.add("hidden"); }
+}
+
+/* ================= المظهر والتهيئة ================= */
+function toggleTheme(){
+  const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem(LS_THEME, t);
+}
+window.addEventListener("scroll", () => {
+  document.getElementById("backToTop").style.display = window.scrollY > 500 ? "flex" : "none";
+});
+async function init(){
+  if(localStorage.getItem(LS_THEME) === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  const data = await fetchBank();
+  if(data && normalizeBank(data)){
+    buildModesUI();
+  }else{
+    document.getElementById("load-error").classList.remove("hidden");
+    document.getElementById("startBtn").disabled = true;
+    buildModesUI(); // يعرض الأوضاع بأعداد صفرية حتى يختار المستخدم ملفًا
+  }
+  checkResumeBanner();
+}
+init();
+</script>
+</body>
+</html>
